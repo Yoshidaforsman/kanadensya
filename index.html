@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <!--
   使い方
-  1) このコードをすべてコピーして、メモ帳に貼り付けます
-  2) 「名前を付けて保存」→ ファイル名 index.html / 文字コード UTF-8 / ファイルの種類「すべてのファイル」
-  3) 保存した index.html をダブルクリック（Chrome / Edge / Safari で開く）
+  1) このファイルを index.html という名前で保存します（文字コード UTF-8）
+  2) index.html をダブルクリック（Chrome / Edge / Safari で開く）
+     GitHub に置くときは、同じ名前で上書きアップロードします
 
   あそびかた
   ・ホームで せんを えらぶと、でんしゃが はしってくる アニメーション（おと つき）
@@ -21,10 +21,13 @@
 
   電車の写真を使うとき
   index.html と同じフォルダに、次の名前で写真を入れてください。
-    upl.jpg       … 東武アーバンパークライン
+    upl.jpg        … 東武アーバンパークライン
     shinkeisei.jpg … 新京成線
-    kameido.jpg   … 亀戸線
-    skytree.jpg   … 東武スカイツリーライン
+    kameido.jpg    … 亀戸線
+    skytree.jpg    … 東武スカイツリーライン
+    sobu.jpg       … 総武線
+    nex.jpg        … 成田エクスプレス
+    keikyu.jpg     … 京急線
   写真がなければ、自動でイラストが表示されます。
 -->
 <style>
@@ -378,7 +381,24 @@ const LINES=[
   両国|りょうごく 浅草橋|あさくさばし 秋葉原|あきはばら 御茶ノ水|おちゃのみず 水道橋|すいどうばし
   飯田橋|いいだばし 市ケ谷|いちがや 四ツ谷|よつや 信濃町|しなのまち 千駄ケ谷|せんだがや 代々木|よよぎ
   新宿|しんじゅく 大久保|おおくぼ 東中野|ひがしなかの 中野|なかの 高円寺|こうえんじ 阿佐ケ谷|あさがや
-  荻窪|おぎくぼ 西荻窪|にしおぎくぼ 吉祥寺|きちじょうじ 三鷹|みたか`}
+  荻窪|おぎくぼ 西荻窪|にしおぎくぼ 吉祥寺|きちじょうじ 三鷹|みたか`},
+ {name:'成田エクスプレス',short:'成田エクスプレス',n:6,read:'なりたエクスプレス',color:'#d62828',
+  cars:[{body:'#f2f2f2',bands:['#d62828','#1c1c1f']},{body:'#f2f2f2',bands:['#d62828','#1c1c1f']}],photo:'nex.jpg',list:`
+  大船|おおふな 横浜|よこはま 品川|しながわ 東京|とうきょう 千葉|ちば 成田|なりた
+  空港第2ビル|くうこうだいにびる 成田空港|なりたくうこう`},
+ {name:'京急線（本線）',short:'京急線',n:8,read:'けいきゅうせん',color:'#e60012',
+  cars:[{body:'#e60012',bands:['#ffffff','#ffffff']},{body:'#e60012',bands:['#ffffff','#ffffff']}],photo:'keikyu.jpg',list:`
+  泉岳寺|せんがくじ 品川|しながわ 北品川|きたしながわ 新馬場|しんばんば 青物横丁|あおものよこちょう
+  鮫洲|さめず 立会川|たちあいがわ 大森海岸|おおもりかいがん 平和島|へいわじま 大森町|おおもりまち
+  梅屋敷|うめやしき 京急蒲田|けいきゅうかまた 雑色|ぞうしき 六郷土手|ろくごうどて 京急川崎|けいきゅうかわさき
+  八丁畷|はっちょうなわて 鶴見市場|つるみいちば 京急鶴見|けいきゅうつるみ 花月総持寺|かげつそうじじ
+  生麦|なまむぎ 京急新子安|けいきゅうしんこやす 子安|こやす 神奈川新町|かながわしんまち
+  京急東神奈川|けいきゅうひがしかながわ 神奈川|かながわ 横浜|よこはま 戸部|とべ 日ノ出町|ひのでちょう
+  黄金町|こがねちょう 南太田|みなみおおた 井土ヶ谷|いどがや 弘明寺|ぐみょうじ 上大岡|かみおおおか
+  屏風浦|びょうぶがうら 杉田|すぎた 京急富岡|けいきゅうとみおか 能見台|のうけんだい 金沢文庫|かなざわぶんこ
+  金沢八景|かなざわはっけい 追浜|おっぱま 京急田浦|けいきゅうたうら 安針塚|あんじんづか 逸見|へみ
+  汐入|しおいり 横須賀中央|よこすかちゅうおう 県立大学|けんりつだいがく 堀ノ内|ほりのうち
+  京急大津|けいきゅうおおつ 馬堀海岸|まぼりかいがん 浦賀|うらが`}
 ];
 LINES.forEach(l=>{l.stations=l.list.trim().split(/\s+/).map(s=>{const [k,h]=s.split('|');return {kanji:k,hira:h};});});
 const ALLCH=[...new Set(LINES.flatMap(l=>l.stations.flatMap(s=>[...s.hira])))].sort();
@@ -853,6 +873,7 @@ function gNext(){S.gm<=1?gNew1():gNew2();annGame();render();window.scrollTo(0,0)
 
 /* ===== 操作 ===== */
 function goBack(){
+  lastAnn=null;
   runToken++;runId++;trainStop();
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(S.view==='quiz'){S.view=S.quizBack||'home';}
@@ -890,8 +911,11 @@ function annGame(){  /* あそぶ えきの アナウンスを じゅんび */
   const i=LINES[S.line].stations.findIndex(s=>s.kanji===G.st.kanji);
   S.ann=annData(i);G.spoken=true;
 }
+let lastAnn=null;
 function playAnn(){
   const a=S.ann;if(!a)return;
+  if(lastAnn===a.k)return;   /* おなじ えきの なかで あそびかたを かえた ときは ながさない */
+  lastAnn=a.k;
   const my=++runToken;sfxChime();
   setTimeout(()=>{if(my===runToken&&S.ann===a)say(a.spoken,0.85);},900);
 }
